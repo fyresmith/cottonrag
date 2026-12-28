@@ -7,28 +7,28 @@ jobs:
   linux:
     runs-on: ubuntu-22.04 # an old glibc, so the program runs on newer systems too
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
       - run: cargo test --locked
       - run: packaging/linux.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: linux, path: dist/*.tar.gz, if-no-files-found: error }
   mac:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: swift test --package-path mac
       - run: mac/build.sh --universal
       - run: lipo -archs mac/dist/Cottonrag.app/Contents/MacOS/Cottonrag | grep x86_64 | grep arm64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: mac, path: mac/dist/*.zip, if-no-files-found: error }
   publish:
     needs: [linux, mac]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: { path: out, merge-multiple: true }
       - run: cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS
       - run: |

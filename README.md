@@ -226,7 +226,8 @@ and lowers contrast, and can't fix a screen that flickers at full brightness.
 
 Yes. macOS has no public way to do this without recording the screen, so it uses two
 private classes, `CABackdropLayer` and `CAFilter`. If they disappear, the app says so
-and leaves your screen alone.
+and leaves your screen alone. A few private calls also hold the paper still while you
+swipe between Spaces; without them the look can drop out until you change it.
 </details>
 
 <details>

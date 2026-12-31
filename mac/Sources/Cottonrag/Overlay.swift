@@ -66,7 +66,10 @@ final class Overlay {
             backdrop.filters = [f]
         }
         for l in [light, dark] { l.opacity = Float(texture * brightness) }
-        if !window.isVisible { window.orderFrontRegardless() }
+        if !window.isVisible {
+            window.orderFrontRegardless()
+            FixedSpace.hold(window)
+        }
     }
 
     func mask(_ area: CGPath?) {
